@@ -29,15 +29,4 @@ public abstract class MarkdownElement implements Element<MarkdownRenderer.Option
 	public List<Element> getChildren() {
 		return this.children;
 	}
-
-
-	@Override
-	public String toString() {
-		String t = this.type + " " + "\n";
-		if (this.children != null && !this.children.isEmpty()) {
-			t += "  " + this.children.toString();
-		}
-		
-		return t;
-	}
 }
