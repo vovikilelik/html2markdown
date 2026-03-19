@@ -9,7 +9,6 @@ import html2markdown.markdown.MarkdownRenderer;
 import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
-import java.util.List;
 
 /**
  *
@@ -18,14 +17,8 @@ import java.util.List;
 public class Html2markdown {
 	
 	private static String loadTest() throws IOException {
-		List<String> allLines = Files.readAllLines(Path.of("/home/svinokot/test.html"));
-
-		String merged = "";
-		for (var l: allLines) {
-			merged += l;
-		}
-		
-		return merged;
+		byte[] all = Files.readAllBytes(Path.of("/home/svinokot/test.html"));
+		return new String(all);
 	}
 	
 	/**
