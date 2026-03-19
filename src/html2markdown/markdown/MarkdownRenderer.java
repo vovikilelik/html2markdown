@@ -91,6 +91,14 @@ public class MarkdownRenderer implements Renderer {
 					Utils.mapNodesToEntry(element, getChildren(htmlNode))
 				);
 			}
+			case "u" -> {
+				MarkdownElement element = new StyledElement("");
+				
+				return new RenderResult(
+					element,
+					Utils.mapNodesToEntry(element, getChildren(htmlNode))
+				);
+			}
 			case "h1" -> {
 				return new RenderResult(new HeaderElement(Utils.getInnerText(htmlNode), 1), null);
 			}
