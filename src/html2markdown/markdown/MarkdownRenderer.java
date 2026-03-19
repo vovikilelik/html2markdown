@@ -9,6 +9,7 @@ import html2markdown.markdown.elements.LinkElement;
 import html2markdown.markdown.elements.ListItemElement;
 import html2markdown.markdown.elements.OrderedListElement;
 import html2markdown.markdown.elements.ParagraphElement;
+import html2markdown.markdown.elements.StyledElement;
 import html2markdown.markdown.elements.TextElement;
 import html2markdown.markdown.elements.UnknownElement;
 import html2markdown.markdown.elements.UnorderedListElement;
@@ -66,6 +67,30 @@ public class MarkdownRenderer implements Renderer {
 					Utils.mapNodesToEntry(element, getChildren(htmlNode))
 				);
 			}
+			case "em", "i" -> {
+				MarkdownElement element = new StyledElement("*");
+				
+				return new RenderResult(
+					element,
+					Utils.mapNodesToEntry(element, getChildren(htmlNode))
+				);
+			}
+			case "strong", "b" -> {
+				MarkdownElement element = new StyledElement("**");
+				
+				return new RenderResult(
+					element,
+					Utils.mapNodesToEntry(element, getChildren(htmlNode))
+				);
+			}
+			case "strike", "s" -> {
+				MarkdownElement element = new StyledElement("~~");
+				
+				return new RenderResult(
+					element,
+					Utils.mapNodesToEntry(element, getChildren(htmlNode))
+				);
+			}
 			case "h1" -> {
 				return new RenderResult(new HeaderElement(Utils.getInnerText(htmlNode), 1), null);
 			}
@@ -110,6 +135,7 @@ public class MarkdownRenderer implements Renderer {
 		protected String blockMargin = "\n\n";
 		protected String[] headerLevels = new String[] { "", "# ", "## ", "### ", "#### ", "##### " };
 		protected boolean renderLinks = true;
+		protected boolean renderStyledElements = true;
 
 		public Options() {}
 
@@ -141,7 +167,16 @@ public class MarkdownRenderer implements Renderer {
 		}
 		
 		public static Options getSimpleTextOptions() {
-			return new Options().setHeaderLevels(new String[0]).setRenderLinks(false);
+			return new Options().setHeaderLevels(new String[0]).setRenderLinks(false).setRenderStyledElements(false);
+		}
+
+		public boolean isRenderStyledElements() {
+			return renderStyledElements;
+		}
+
+		public Options setRenderStyledElements(boolean renderStyledElements) {
+			this.renderStyledElements = renderStyledElements;
+			return this;
 		}
 	}
 }
