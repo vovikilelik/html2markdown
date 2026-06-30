@@ -6,21 +6,13 @@ package html2markdown;
 
 import html2markdown.markdown.Markdown;
 import html2markdown.markdown.MarkdownRenderer;
-import java.io.IOException;
-import java.nio.file.Files;
-import java.nio.file.Path;
 
 /**
  *
  * @author svinokot
  */
 public class Html2markdown {
-	
-	private static String loadTest() throws IOException {
-		byte[] all = Files.readAllBytes(Path.of("/home/svinokot/test.html"));
-		return new String(all);
-	}
-	
+
 	/**
 	 * @param args the command line arguments
 	 */
